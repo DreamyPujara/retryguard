@@ -26,10 +26,17 @@ def positive_float(value):
     return number
 
 
+def backoff_factor(value):
+    number = positive_float(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be at least 1")
+    return number
+
+
 def build_schedule(attempts, base, factor, cap, jitter="none", seed=None):
     """Return retry delay records; attempt 1 is the first retry delay."""
-    if attempts < 1 or base <= 0 or factor <= 0 or cap <= 0:
-        raise ValueError("attempts, base, factor and cap must be positive")
+    if attempts < 1 or base <= 0 or cap <= 0 or factor < 1:
+        raise ValueError("attempts, base and cap must be positive; factor must be at least 1")
     rng = random.Random(seed)
     rows = []
     elapsed = 0.0
@@ -64,8 +71,8 @@ def parse_args(argv):
                         help="number of retry delays to simulate")
     parser.add_argument("--base", type=positive_float, default=0.5,
                         help="first retry delay before bounding")
-    parser.add_argument("--factor", type=positive_float, default=2.0,
-                        help="exponential multiplier")
+    parser.add_argument("--factor", type=backoff_factor, default=2.0,
+                        help="exponential multiplier; must be at least 1")
     parser.add_argument("--cap", type=positive_float, default=8.0,
                         help="maximum delay per retry")
     parser.add_argument("--jitter", choices=("none", "full"), default="none",

@@ -25,6 +25,7 @@ The output includes bounded retry delays, cumulative wait time, the exact parame
 - Supports one jitter strategy: `full`, uniformly from `0..bounded_delay`.
 - Seeded jitter is deterministic for regression tests and demos.
 - The method safety warning is conservative; only the caller knows whether an operation is truly idempotent.
+- `--factor` must be at least `1`, so schedules never shrink by accident.
 
 ## Non-goals
 
@@ -33,4 +34,4 @@ The output includes bounded retry delays, cumulative wait time, the exact parame
 
 ## AI assistance and limitations
 
-This first version was generated with AI assistance. Review the code before relying on it. The simulator is useful for planning retry timing, not for proving that a real system is safe to retry.
+This version was generated with AI assistance. Review the code before relying on it. The simulator is useful for planning retry timing, not for proving that a real system is safe to retry.
